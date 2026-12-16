@@ -494,7 +494,14 @@ export const generateDayEvidences = (day: number, excludeIds: string[], excludeA
 
   // ── 3. Merge, shuffle, sample targetCount ────────────────────────────────
   const mixed = [...criminalPool, ...positivePool].sort(() => Math.random() - 0.5);
-  const result = mixed.slice(0, Math.min(targetCount, mixed.length)).map(mkEvidence);
+  // Evita que el mismo texto aparezca dos veces en el mismo día
+  const seenTexts = new Set<string>();
+  const unique = mixed.filter(item => {
+    if (seenTexts.has(item.content)) return false;
+    seenTexts.add(item.content);
+    return true;
+  });
+  const result = unique.slice(0, Math.min(targetCount, unique.length)).map(mkEvidence);
 
   if (result.length === 0) {
     console.error(`[gameEngine] generateDayEvidences retornó vacío — día ${day}, nivel ${gameLevel}`);
