@@ -23,6 +23,7 @@ const MainMenu: React.FC<MainMenuProps> = ({
 }) => {
   const [isMinimized, setIsMinimized] = useState(false);
   const [avatarIdx, setAvatarIdx] = useState(0);
+  const [showCredits, setShowCredits] = useState(false);
 
   const nextAvatar = () => setAvatarIdx(prev => (prev + 1) % DETECTIVE_AVATARS.length);
   const prevAvatar = () => setAvatarIdx(prev => (prev - 1 + DETECTIVE_AVATARS.length) % DETECTIVE_AVATARS.length);
@@ -145,6 +146,13 @@ const MainMenu: React.FC<MainMenuProps> = ({
               </span>
             </button>
             <button
+              onClick={() => setShowCredits(true)}
+              className="w-full max-w-lg py-3 border-2 border-cyber-orange text-cyber-orange font-bold hover:bg-cyber-orange hover:text-black transition-all uppercase"
+            >
+              <span className="block text-base">Créditos</span>
+              <span className="block text-xs mt-1 opacity-80">(Equipo de desarrollo)</span>
+            </button>
+            <button
               onClick={handleClose}
               className="w-full max-w-lg py-3 mt-4 border-2 border-red-900/50 text-red-500 font-bold hover:bg-red-900/30 hover:border-red-500 transition-all uppercase opacity-70 hover:opacity-100"
             >
@@ -153,6 +161,30 @@ const MainMenu: React.FC<MainMenuProps> = ({
           </div>
         </section>
       </div>
+
+      {/* Ventana de créditos */}
+      {showCredits && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6" onClick={() => setShowCredits(false)}>
+          <div className="retro-border bg-black max-w-md w-full p-6 space-y-5 text-center" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-center border-b border-cyber-orange pb-2">
+              <h2 className="text-xl font-bold uppercase text-cyber-orange">Créditos</h2>
+              <button onClick={() => setShowCredits(false)} className="text-xs border border-cyber-orange px-2 hover:bg-cyber-orange hover:text-black transition-colors">×</button>
+            </div>
+            <div>
+              <p className="text-2xl font-black tracking-widest uppercase text-cyber-orange">TraceBack</p>
+              <p className="text-sm uppercase text-white">El Árbol de la Verdad</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-[10px] uppercase tracking-widest opacity-70">Equipo de desarrollo</p>
+              <p className="text-base font-bold text-white">Christopher Braun</p>
+              <p className="text-base font-bold text-white">Sharick Perez</p>
+              <p className="text-base font-bold text-white">Emily Prada</p>
+            </div>
+            <p className="text-xs uppercase tracking-widest opacity-70">Universidad del Norte · Barranquilla, Colombia</p>
+            <button onClick={() => setShowCredits(false)} className="btn-primary w-full">CERRAR</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
