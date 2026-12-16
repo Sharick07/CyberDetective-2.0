@@ -68,7 +68,8 @@ Abre http://localhost:3000.
 
 ## Equipo
 
-- [@Sharick07](https://github.com/Sharick07)
+- Christopher Braun
+- Sharick Perez ([@Sharick07](https://github.com/Sharick07))
 - Emily Prada ([@Milkywayp](https://github.com/Milkywayp)): árbol AVL (corrección y tooltips de nodos), sistema de sospechosos, navegación por teclado en la clasificación, panel de soborno, tablero táctico, integración de Socket.io y lógica del juego.
 
 Proyecto desarrollado en la Universidad del Norte (Barranquilla, Colombia).
