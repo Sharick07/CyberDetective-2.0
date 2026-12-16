@@ -234,7 +234,7 @@ export function useGameState() {
         return prev;
       }
       // Stamp game-time timestamps (10:00 AM + 5 min per slot); content is untouched.
-      const stamped = generated.map((ev, i) => ({ ...ev, timestamp: formatGameTime(i * 300) }));
+      const stamped = generated.map((ev, i) => ({ ...ev, timestamp: formatGameTime((i - generated.length) * 300) }));
       return {
         ...prev,
         evidenceCollected: stamped,
@@ -316,7 +316,13 @@ export function useGameState() {
     // Dynamic message generation
     if (nextMessageTimeRef.current !== null && elapsedGameSeconds >= nextMessageTimeRef.current) {
       const excludeAge = state.rootAgeExclusionRemaining > 0 ? state.rootAgeExclusionAge : null;
-      const newMessage = createRandomValeriaMessage(state.day, nextMessageTimeRef.current, excludeAge);
+      const msgText = (c: string) => c.slice(c.indexOf(': ') + 2);
+      const isDuplicate = (ev: Evidence) => state.evidenceCollected.some(e => msgText(e.content) === msgText(ev.content));
+      let newMessage = createRandomValeriaMessage(state.day, nextMessageTimeRef.current, excludeAge);
+      for (let tries = 0; tries < 5 && isDuplicate(newMessage); tries++) {
+        newMessage = createRandomValeriaMessage(state.day, nextMessageTimeRef.current, excludeAge);
+      }
+      setTimedMessage(`Nueva evidencia recibida (${newMessage.timestamp}). Revisa la lista de evidencias pendientes.`);
       setState(prev => ({
         ...prev,
         evidenceCollected: [...prev.evidenceCollected, newMessage],
@@ -704,7 +710,7 @@ export function useGameState() {
     const rawEvidences = generateDayEvidences(nextDay, state.processedEvidenceIds, excludeAge);
     console.log(`[GameState] Evidencias Día ${nextDay} cargadas:`, rawEvidences);
     // Stamp game-time timestamps (10:00 AM + 5 min per slot); content is untouched.
-    const newEvidences = rawEvidences.map((ev, i) => ({ ...ev, timestamp: formatGameTime(i * 300) }));
+    const newEvidences = rawEvidences.map((ev, i) => ({ ...ev, timestamp: formatGameTime((i - rawEvidences.length) * 300) }));
 
     // Bribe offer from day 2+: parent/lawyer of a jailed suspect that hasn't been bribed yet
     // Only ~50% of eligible suspects will actually send a bribe email (random)

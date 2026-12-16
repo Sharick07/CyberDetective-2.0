@@ -1,7 +1,7 @@
 import { GameNode, CrimeType } from '../types/game';
 
 // --- Constantes de tiempo del juego ---
-export const GAME_START_DATE = new Date(2005, 9, 14); // Mes 9 = octubre
+export const GAME_START_DATE = new Date(2025, 9, 14); // Mes 9 = octubre
 export const GAME_DAY_DURATION = 300; // segundos reales por día de juego (5 minutos)
 const GAME_DAY_SECONDS = 8 * 3600;
 const GAME_SPEED = GAME_DAY_SECONDS / GAME_DAY_DURATION;

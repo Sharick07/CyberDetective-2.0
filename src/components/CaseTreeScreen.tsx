@@ -487,7 +487,7 @@ const CaseTreeScreen: React.FC<CaseTreeScreenProps> = ({
               <>
                 <div className="bg-cyber-orange/10 border border-cyber-orange p-3">
                   <p className="text-[10px] uppercase opacity-60 mb-1">Evidencia Seleccionada:</p>
-                  <p className="text-sm font-bold">"{state.currentEvidence.content}"</p>
+                  <p className="text-sm font-bold">{state.currentEvidence.content}</p>
                 </div>
                 <div className="flex-1 min-h-0 space-y-2 overflow-y-auto pr-1 cyber-scroll">
                   {getAvailableCrimeTypes(state.day).map(crime => (
