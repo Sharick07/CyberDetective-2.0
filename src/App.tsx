@@ -18,6 +18,7 @@ import DayTransitionModal from './components/DayTransitionModal';
 import LobbyScreen from './components/LobbyScreen';
 import TutorialOverlay from './components/TutorialOverlay';
 import FinalReport from './components/FinalReport';
+import ScreenSizeNotice from './components/ScreenSizeNotice';
 
 export default function App() {
   const {
@@ -465,6 +466,8 @@ export default function App() {
           <DayTransitionModal info={dayTransitionInfo} onContinue={confirmEndDay} />
         )}
       </AnimatePresence>
+
+      <ScreenSizeNotice />
     </div>
   );
 }
